@@ -11,7 +11,10 @@ let
     in
     base
     // {
-      cmakeFlags = (base.cmakeFlags or [ ]) ++ [ "-DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF" ];
+      cmakeFlags = (base.cmakeFlags or [ ]) ++ [
+        "-DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF"
+        "-DCMAKE_CXX_SCAN_FOR_MODULES=OFF"
+      ];
 
       postPatch = (old.postPatch or "") + ''
         substituteInPlace plugins/obs-nvenc/CMakeLists.txt \

@@ -15,6 +15,7 @@ mkPrebuilt {
 
   nativeBuildInputs = with pkgs; [
     autoPatchelfHook
+    installShellFiles
     makeWrapper
   ];
 
@@ -34,5 +35,17 @@ mkPrebuilt {
       }
 
     runHook postInstall
+  '';
+
+  postPhases = [ "postPatchelf" ];
+
+  postPatchelf = ''
+    HOME=$(mktemp -d)
+    export HOME
+
+    installShellCompletion --cmd opencode \
+      --bash <($out/bin/opencode --completions bash) \
+      --zsh <($out/bin/opencode --completions zsh) \
+      --fish <($out/bin/opencode --completions fish)
   '';
 }

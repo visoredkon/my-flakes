@@ -18,7 +18,10 @@ mkPrebuilt {
   ];
   nativeBuildInputs = with pkgs; [
     autoPatchelfHook
+    installShellFiles
   ];
+
+  postPhases = [ "postPatchelf" ];
 
   installPhase = ''
     runHook preInstall
@@ -26,5 +29,15 @@ mkPrebuilt {
     install -Dm755 copilot "$out/bin/copilot"
 
     runHook postInstall
+  '';
+
+  postPatchelf = ''
+    HOME=$(mktemp -d)
+    export HOME
+
+    installShellCompletion --cmd copilot \
+      --bash <("$out/bin/copilot" completion bash) \
+      --fish <("$out/bin/copilot" completion fish) \
+      --zsh <("$out/bin/copilot" completion zsh)
   '';
 }

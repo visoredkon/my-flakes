@@ -23,5 +23,14 @@ optimization.withGoOptimizations {
     "-X github.com/devnullvoid/pvetui/internal/version.commit=${release.rev}"
   ];
 
+  nativeBuildInputs = [ pkgs.installShellFiles ];
+
+  postInstall = ''
+    installShellCompletion --cmd pvetui \
+      --bash <("$out/bin/pvetui" completion bash) \
+      --fish <("$out/bin/pvetui" completion fish) \
+      --zsh <("$out/bin/pvetui" completion zsh)
+  '';
+
   meta.mainProgram = "pvetui";
 }

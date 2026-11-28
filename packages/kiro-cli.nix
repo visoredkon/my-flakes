@@ -19,8 +19,11 @@ mkPrebuilt {
   ];
   nativeBuildInputs = with pkgs; [
     autoPatchelfHook
+    installShellFiles
     unzip
   ];
+
+  postPhases = [ "postPatchelf" ];
 
   unpackPhase = ''
     unzip "$src"
@@ -35,5 +38,12 @@ mkPrebuilt {
     ln -s "$out/bin/kiro-cli" "$out/bin/q"
 
     runHook postInstall
+  '';
+
+  postPatchelf = ''
+    installShellCompletion --cmd kiro-cli \
+      --bash <("$out/bin/kiro-cli" completion bash) \
+      --fish <("$out/bin/kiro-cli" completion fish) \
+      --zsh <("$out/bin/kiro-cli" completion zsh)
   '';
 }

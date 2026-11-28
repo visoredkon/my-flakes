@@ -42,7 +42,15 @@ optimization.withGoOptimizations {
     "-X main.builtBy=nix"
   ];
 
+  nativeBuildInputs = [ pkgs.installShellFiles ];
   nativeCheckInputs = [ pkgs.git ];
+
+  postInstall = ''
+    installShellCompletion --cmd tuios \
+      --bash <("$out/bin/tuios" completion bash) \
+      --fish <("$out/bin/tuios" completion fish) \
+      --zsh <("$out/bin/tuios" completion zsh)
+  '';
 
   meta.mainProgram = "tuios";
 }
