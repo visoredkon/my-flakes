@@ -1,5 +1,5 @@
 {
-  rev = "16b3ba5d706aea2615f00de9c928e56c85609195";
-  sourceSha256 = "sha256-jg3+r4L8Ule7hcZJ5Vnu/66ixc9QGnqdEIonpwHPRyA=";
+  rev = "594f9aaeec3d544d02b58671871f58871d410ff1";
+  sourceSha256 = "sha256-o84MlWU1aN0oFLchlcjx9ATb54iCKDViMRkrYRbX4DM=";
   vendorHash = "sha256-5AL1731OKp2AZgknZAvcfyL+TuU3DIPozjSItE5nOM8=";
 }

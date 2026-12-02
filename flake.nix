@@ -90,6 +90,10 @@
           ];
           urlTemplate = "";
         };
+        "obel-mono" = rec {
+          baseUrl = "https://typographic.systems";
+          urlTemplate = "${baseUrl}/download/ObelMono-{version}.zip";
+        };
         "bun" = rec {
           baseUrl = "https://github.com/oven-sh/bun/releases/download";
           binName = "bun";
@@ -495,7 +499,9 @@
           else
             pkgs.runCommand "check-${name}" { } ''
               test -e ${generatedPackages.${name}}
-              test -e ${generatedPackages.${name}.steamcompattool}
+              ${lib.optionalString (generatedPackages.${name} ? steamcompattool)
+                "test -e ${generatedPackages.${name}.steamcompattool}"
+              }
               touch $out
             ''
         ) packageMetadata)

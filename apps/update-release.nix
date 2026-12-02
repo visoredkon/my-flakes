@@ -663,6 +663,8 @@ pkgs.writeShellApplication {
         version=$(
           curl_retry -fsSL 'https://zcode.z.ai/en' | gawk 'match($0, /releases\/[0-9]+\.[0-9]+\.[0-9]+\//) { print substr($0, RSTART + 9, RLENGTH - 10) }' | sort -uV | tail -1
         )
+      elif [[ "$baseUrl" == *"typographic.systems"* ]]; then
+        version=$(curl_retry -fsSL "https://typographic.systems/install.sh" | gawk 'match($0, /^VERSION=([0-9.]+)/, m) { print m[1] }' || true)
       else
         add_failure "$pkg" "automatic version discovery not supported"
         return 1
