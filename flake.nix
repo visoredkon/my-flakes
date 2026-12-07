@@ -39,6 +39,7 @@
             "antigravity"
             "antigravity-cli"
             "kiro"
+            "strata"
             "warp-terminal"
             "zcode"
           ];
