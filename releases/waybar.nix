@@ -1,4 +1,4 @@
 {
-  rev = "d1144f04c8663eb00443276a2de284f2bb3877d3";
-  sourceSha256 = "sha256-74Vymuo8ExiPUyGjDYEzJxaI6xvqaOARwC6kYTmnWak=";
+  rev = "96cfff67dbdcec8547baad819640078d849c26d6";
+  sourceSha256 = "sha256-VhaT5Bc/VtNfXi5Bqy1Dj3zzIVzAvgyZgYAXD06gAT0=";
 }
