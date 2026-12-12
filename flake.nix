@@ -197,6 +197,19 @@
           ];
           urlTemplate = "${baseUrl}/v{version}/tinymist-x86_64-unknown-linux-gnu.tar.gz";
         };
+        "tuxblox" = rec {
+          baseUrl = "https://github.com/tuxblox/tuxblox/releases/download";
+          binName = "tuxblox";
+          releaseFields = [
+            "compatSha256"
+            "iconSha256"
+            "launcherSha256"
+            "libtuxbloxSha256"
+            "studioMcpSha256"
+            "version"
+          ];
+          urlTemplate = "${baseUrl}/{version}/TuxBloxLauncher";
+        };
         "typst" = rec {
           baseUrl = "https://github.com/typst/typst/releases/download";
           binName = "typst";

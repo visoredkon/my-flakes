@@ -361,8 +361,20 @@ pkgs.writeShellApplication {
       fi
 
       case "$1" in
+      compatSha256)
+        echo "$compatSha"
+        ;;
       completionsSha256)
         echo "$completionsSha"
+        ;;
+      iconSha256)
+        echo "$iconSha"
+        ;;
+      launcherSha256)
+        echo "$launcherSha"
+        ;;
+      libtuxbloxSha256)
+        echo "$libtuxbloxSha"
         ;;
       rev)
         echo "$rev"
@@ -372,6 +384,9 @@ pkgs.writeShellApplication {
         ;;
       sourceSha256)
         echo "$sourceSha"
+        ;;
+      studioMcpSha256)
+        echo "$studioMcpSha"
         ;;
       url)
         echo "$url"
@@ -738,6 +753,24 @@ pkgs.writeShellApplication {
         completionsSha=$(nix hash convert --hash-algo sha256 --to sri "$completionsSha" || true)
         if [[ -z "$completionsSha" ]]; then
           add_failure "$pkg" "failed to determine completionsSha256"
+          rm -f "$tmp"
+          return 1
+        fi
+      fi
+
+      launcherSha=""
+      iconSha=""
+      compatSha=""
+      libtuxbloxSha=""
+      studioMcpSha=""
+      if [[ "$pkg" == "tuxblox" ]]; then
+        launcherSha="$sha"
+        compatSha=$(download_source_sha256 "https://github.com/tuxblox/tuxblox/releases/download/$version/compat.tar.zst") || true
+        libtuxbloxSha=$(download_source_sha256 "https://github.com/tuxblox/tuxblox/releases/download/$version/libtuxblox.tar.zst") || true
+        studioMcpSha=$(download_source_sha256 "https://github.com/tuxblox/tuxblox/releases/download/$version/studio-mcp") || true
+        iconSha=$(download_source_sha256 "https://raw.githubusercontent.com/tuxblox/tuxblox/$version/assets/tuxblox.svg") || true
+        if [[ -z "$compatSha" || -z "$libtuxbloxSha" || -z "$studioMcpSha" || -z "$iconSha" ]]; then
+          add_failure "$pkg" "failed to determine asset sha256"
           rm -f "$tmp"
           return 1
         fi
