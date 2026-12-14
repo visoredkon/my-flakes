@@ -45,10 +45,16 @@ pkgs.stdenvNoCC.mkDerivation {
     runHook preInstall
 
     mkdir -p "$out/share/fonts/truetype"
+    count=0
     for f in patched/*.ttf; do
       [ -f "$f" ] || continue
       cp "$f" "$out/share/fonts/truetype/"
+      count=$((count + 1))
     done
+    if [ "$count" -eq 0 ]; then
+      echo "error: no patched fonts produced" >&2
+      exit 1
+    fi
 
     runHook postInstall
   '';
