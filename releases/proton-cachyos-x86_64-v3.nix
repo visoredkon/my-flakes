@@ -1,4 +1,4 @@
 {
-  sha256 = "4f125bd7d2c724dc7d2d0553ca42f18c67022a6006e8629fe7f78d160a9ebdfb";
-  version = "cachyos-11.0-20261015-slr";
+  sha256 = "f351a2cb295b81ec602ada0bf56343da823c49bd8562c9680362f7058ee892e2";
+  version = "cachyos-11.0-20261203-slr";
 }
