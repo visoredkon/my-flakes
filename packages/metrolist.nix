@@ -59,9 +59,7 @@ let
   fixJlinkCds = ''
     substituteInPlace desktopApp/build.gradle.kts \
       --replace-fail 'File(toolchainHome.get(), "bin/$javaName").copyTo(java, overwrite = true)' \
-      'listOf(File(toolchainHome.get(), "bin/.$javaName-wrapped"), File(toolchainHome.get(), "bin/$javaName")).first { it.isFile }.copyTo(java, overwrite = true)' \
-      --replace-fail 'val cdsOptions = desktopMemoryJvmArgs.toList()' \
-      'val cdsOptions = desktopMemoryJvmArgs.toList() + listOf("--add-opens=java.base/java.lang=ALL-UNNAMED", "--add-opens=java.desktop/sun.awt=ALL-UNNAMED", "--add-opens=java.desktop/java.awt=ALL-UNNAMED", "--add-opens=java.desktop/sun.swing=ALL-UNNAMED", "--add-opens=jdk.security.auth/com.sun.security.auth.module=ALL-UNNAMED", "--add-opens=java.desktop/sun.awt.X11=ALL-UNNAMED", "--enable-native-access=ALL-UNNAMED")'
+      'listOf(File(toolchainHome.get(), "bin/.$javaName-wrapped"), File(toolchainHome.get(), "bin/$javaName")).first { it.isFile }.copyTo(java, overwrite = true)'
   '';
 
   gradleDeps = pkgs.stdenvNoCC.mkDerivation {
