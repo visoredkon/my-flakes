@@ -182,6 +182,11 @@
           baseUrl = "https://github.com/CachyOS/proton-cachyos";
           urlTemplate = "${baseUrl}/releases/download/{version}/proton-{version}-x86_64_v3.tar.xz";
         };
+        "sculta" = rec {
+          baseUrl = "https://github.com/wrong-nebula/sculta/releases/download";
+          binName = "sculta";
+          urlTemplate = "${baseUrl}/v{version}/sculta-linux-x86_64-musl.tar.gz";
+        };
         "strata" = rec {
           baseUrl = "https://github.com/lgse/strata/releases/download";
           binName = "strata";
