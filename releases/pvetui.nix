@@ -1,6 +1,6 @@
 {
-  rev = "fc3da2c2f62f838cb333a93d39bd503d45db3230";
-  sourceSha256 = "sha256-FW1UDh9k+fmvECRkSDhcYdCuEe4cC1cBXqb2S2laVEw=";
-  vendorHash = "sha256-ZnOmBBt8gDFh8Lg70GQz6VUT+MrdCHXY81wfccEP2Lk=";
-  version = "1.4.6";
+  rev = "01f8a7a7d6f5be456d3022c7d82e977324ee24d3";
+  sourceSha256 = "sha256-0Ml8s608O6aWVLJ88GnCDArh2pmMc4SuSfb+LiOaYCg=";
+  vendorHash = "sha256-JjmEwMDPLT/FkFHwrm1M9P7D5M85ayBYL1iY/n22BAM=";
+  version = "1.4.7";
 }
