@@ -1,5 +1,5 @@
 {
-  sha256 = "96d3df4db1da424866732d9b0c1b7341b9ecc7b8e683268b301369e7bd8321a3";
-  sourceSha256 = "sha256-jrpVZ3Y6tJ1MpRnW6nvnKk45AylK3kNYPjh7rEyNAPk=";
-  version = "2026.12.14";
+  sha256 = "9dc994017cf6af3c8f73cd9ab06539bc76282561259d6b34af4577e36a08eaec";
+  sourceSha256 = "sha256-Epai9J2cYh3xhoqnqxdti3HOy84ebS/xSdreUbybhD0=";
+  version = "2026.12.15";
 }
