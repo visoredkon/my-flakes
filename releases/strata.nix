@@ -1,4 +1,4 @@
 {
-  sha256 = "25d0d584f20de777616870f6f6a6b4bc0d347fb5161a09ac9cb3b82b6fdae813";
-  version = "1.5.0";
+  sha256 = "78fba5741ebc6c304f518986c7f6011b37bd57081fe8da03089bfd21c6333b01";
+  version = "1.5.1";
 }
