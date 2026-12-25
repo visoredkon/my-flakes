@@ -334,7 +334,6 @@
         "fish"
         "grim"
         "kitty"
-        "mako"
         "neovim-unwrapped"
         "slurp"
         "starship"
@@ -349,6 +348,7 @@
       optimizedReleaseNames = [
         "elephant"
         "libfprint"
+        "mako"
         "tuios"
         "waybar"
       ];
@@ -460,6 +460,12 @@
         "libfprint" = {
           owner = "visoredkon";
           repo = "libfprint-egis0576";
+          branch = "master";
+        };
+
+        "mako" = {
+          owner = "emersion";
+          repo = "mako";
           branch = "master";
         };
 

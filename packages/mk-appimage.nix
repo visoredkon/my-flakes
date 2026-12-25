@@ -9,6 +9,7 @@
   urlTemplate,
   installCommands,
   meta,
+  postExtract ? "",
 }:
 
 let
@@ -19,14 +20,17 @@ let
     url = builtins.replaceStrings [ "{version}" ] [ version ] urlTemplate;
   };
 
-  appimageContents = pkgs.appimageTools.extract { inherit pname version src; };
+  appimageContents = pkgs.appimageTools.extract {
+    inherit pname version src postExtract;
+  };
 in
-pkgs.appimageTools.wrapType2 {
+pkgs.appimageTools.wrapAppImage {
   inherit
     pname
     version
-    src
     meta
     ;
+  contents = appimageContents;
   extraInstallCommands = installCommands appimageContents;
+  passthru = { inherit src; };
 }

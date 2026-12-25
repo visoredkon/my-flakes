@@ -247,7 +247,7 @@ pkgs.writeShellApplication {
 
     display_revision() {
       case "$1" in
-      elephant | libfprint | waybar)
+      elephant | libfprint | mako | waybar)
         short_rev "$2"
         ;;
       *)
@@ -341,7 +341,7 @@ pkgs.writeShellApplication {
       tuios)
         echo "rev sourceSha256 vendorHash version"
         ;;
-      libfprint | waybar)
+      libfprint | mako | waybar)
         echo "rev sourceSha256"
         ;;
       *)
