@@ -1,4 +1,4 @@
 {
-  sourceSha256 = "sha256-mpYCgSricM4sIPjjlb88CszuQAwZXpFoWERLAKnA3MI=";
-  version = "1.11.0";
+  sourceSha256 = "sha256-ivbJVyL22LtbPofPM7DuOa0G54Vq6iHL6gAtwnRBVfk=";
+  version = "1.12.0";
 }
