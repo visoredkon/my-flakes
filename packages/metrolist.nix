@@ -45,13 +45,18 @@ let
     glib
     gtk3
     libGL
+    libpulseaudio
     libsecret
+    libsoup_3
     libx11
     libxext
     libxi
     libxrender
+    libxscrnsaver
     libxtst
+    pipewire
     stdenv.cc.cc.lib
+    udev
     webkitgtk_4_1
     zlib
   ];
@@ -251,13 +256,17 @@ pkgs.stdenv.mkDerivation {
       --prefix PATH : ${
         lib.makeBinPath [
           pkgs.coreutils
+          pkgs.dbus
           pkgs.gnused
+          pkgs.libsecret
         ]
       } \
-      --set-default GIO_EXTRA_MODULES ${pkgs.glib-networking}/lib/gio/modules \
+      --prefix GIO_EXTRA_MODULES : ${pkgs.glib-networking}/lib/gio/modules \
+      --set METROLIST_LAUNCHER $out/bin/metrolist \
       --set GDK_PIXBUF_MODULE_FILE ${pkgs.gdk-pixbuf}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache \
       --set GSETTINGS_SCHEMA_DIR ${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}/glib-2.0/schemas \
-      --prefix XDG_DATA_DIRS : ${pkgs.gtk3}/share
+      --prefix XDG_DATA_DIRS : ${pkgs.gtk3}/share \
+      --prefix XDG_DATA_DIRS : ${pkgs.hicolor-icon-theme}/share
   '';
 
   passthru.gradleDeps = gradleDeps;
